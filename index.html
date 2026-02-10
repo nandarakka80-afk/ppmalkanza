@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website Resmi PPM AL-KANZA BANTEN - PPDB Online">
+    <title>Pondok Pesantren Modern Al-Kanza | Excellence in Education</title>
+    
+    
+    <!-- PREMIUM FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- LIBRARY UNTUK DOWNLOAD GAMBAR (HTML2CANVAS) -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <style>
+        /* --- PREMIUM CSS VARIABLES --- */
+        :root {
+            --primary-color: #082C2C;
+            --primary-dark: #022c22;
+            --primary-light: #114545;
+            --primary: #064e3b;
+            --gold: #d4af37;
+            --accent-gold: #D4AF37;
+            --gold-light: #f3e5ab;
+            --bg-body: #f8f9fa;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.95);
+            --shadow-soft: 0 10px 40px -10px rgba(0,0,0,0.08);
+            --shadow-hover: 0 20px 40px -10px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 { font-family: 'Cinzel', serif; font-weight: 600; color: var(--primary-dark); letter-spacing: 0.5px; }
+        a { text-decoration: none; transition: var(--transition); color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        body.lightbox-active { overflow: hidden; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 100px 0; }
+        .text-center { text-align: center; }
+        .text-gold { color: var(--gold); }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 16px 36px; border-radius: 50px; font-weight: 600; letter-spacing: 0.5px;
+            font-size: 0.95rem; cursor: pointer; border: 1px solid transparent;
+            transition: var(--transition); position: relative; overflow: hidden; z-index: 1;
+        }
+        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, #b8860b 100%); color: var(--white); box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5); }
+        .btn-outline { background: transparent; border: 1px solid var(--white); color: var(--white); }
+        .btn-outline:hover { background: var(--white); color: var(--primary-dark); }
+
+        /* --- ANIMATION --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--gold-light);
+            height: 40px;
+            display: flex; align-items: center;
+            position: fixed; top: 0; left: 0; width: 100%;
+            z-index: 1002; border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .static-left {
+            display: flex; align-items: center; gap: 20px; padding: 0 20px;
+            background: var(--primary-dark); z-index: 5; flex-shrink: 0; height: 100%;
+        }
+        .info-label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .clock-display {
+            background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 4px;
+            font-family: 'Courier New', monospace; font-weight: bold; font-size: 0.85rem;
+            color: #fff; border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- MARQUEE --- */
+        .marquee-container { flex: 1; overflow: hidden; white-space: nowrap; position: relative; height: 100%; display: flex; align-items: center; }
+        .marquee-content {
+            display: inline-block; padding-left: 100%; animation: marquee 30s linear infinite;
+            font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase;
+        }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+
+        /* --- NAVIGATION --- */
+        header { position: fixed; top: 40px; width: 100%; z-index: 1000; padding: 20px 0; transition: var(--transition); background: transparent; }
+        header.scrolled { background: var(--glass); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 15px 0; top: 40px; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: 'Cinzel', serif; font-size: 1.5rem; font-weight: 800; color: var(--white); display: flex; align-items: center; gap: 12px; }
+        header.scrolled .logo { color: var(--primary-dark); }
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a { color: rgba(255,255,255,0.9); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        header.scrolled .nav-links a { color: var(--primary-dark); }
+        .mobile-toggle { display: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+        header.scrolled .mobile-toggle { color: var(--primary-dark); }
+
+        /* --- HERO --- */
+        .hero { height: 100vh; background: linear-gradient(rgba(2, 44, 34, 0.7), rgba(2, 44, 34, 0.5)), url(asset/keg.jpg); background-size: cover; background-position: center; background-attachment: fixed; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); position: relative; padding-top: 40px; }
+        .hero-title { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--white); margin-bottom: 1.5rem; text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .hero-title span { color: var(--accent-gold); font-style: italic; }
+        .hero-desc { font-size: 1.2rem; margin-bottom: 2.5rem; color: #e0e0e0; max-width: 800px; margin-left: auto; margin-right: auto; }
+        
+        /* --- LED GLOW --- */
+        .led-glow {
+            color: var(--gold);
+            text-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold-light);
+            animation: pulse-led 2s infinite alternate;
+        }
+        @keyframes pulse-led {
+            from { opacity: 0.8; text-shadow: 0 0 5px var(--gold); }
+            to { opacity: 1; text-shadow: 0 0 15px var(--gold), 0 0 25px var(--gold-light); }
+        }
+
+        /* --- ABOUT & FACILITIES --- */
+        .about-wrapper { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+        .about-img-box { position: relative; }
+        .about-img-main { width: 100%; border-radius: 4px; box-shadow: var(--shadow-soft); }
+        .about-img-deco { position: absolute; bottom: -30px; right: -30px; width: 200px; height: 250px; border: 8px solid var(--gold); z-index: -1; }
+        .section-header { margin-bottom: 30px; }
+        .section-header span { color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; }
+        .section-header h2 { font-size: 2.5rem; margin-top: 10px; }
+        .divider { width: 60px; height: 3px; background: var(--gold); margin: 25px 0; }
+        .check-item { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; font-weight: 500; }
+        .check-icon { color: var(--gold); font-size: 1.2rem; }
+        .facilities { background-color: var(--white); }
+        .facility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px; }
+        .facility-card { background: var(--bg-body); padding: 50px 30px; border-radius: 8px; transition: var(--transition); border-bottom: 3px solid transparent; }
+        .facility-card:hover { background: var(--white); box-shadow: var(--shadow-hover); transform: translateY(-10px); border-bottom: 3px solid var(--gold); }
+        .facility-icon { font-size: 2.5rem; color: var(--gold); margin-bottom: 25px; }
+        .facility-card h4 { font-family: 'Manrope', sans-serif; font-size: 1.25rem; margin-bottom: 15px; color: var(--primary-dark); }
+
+        /* --- GALLERY (UPDATED: SINGLE FEATURE) --- */
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 250px; gap: 15px; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; }
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(2) { grid-column: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2, 44, 34, 0.7); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; transition: 0.4s ease; pointer-events: none; }
+        .gallery-overlay h4 { color: var(--gold); margin-bottom: 5px; font-family: 'Manrope', sans-serif; font-size: 1.5rem; }
+        .gallery-overlay p { color: var(--white); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        /* --- TEACHERS (UPDATED: LUXURY DESIGN) --- */
+        .teachers { background: var(--primary-dark); color: var(--white); }
+        .teachers .section-header h2 { color: var(--white); }
+        .teachers .section-header span { color: var(--gold); }
+        
+        .teacher-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        .teacher-card {
+            position: relative; overflow: hidden; border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3); height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: var(--transition);
+        }
+        .teacher-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); border-color: var(--gold); }
+        .teacher-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .teacher-card:hover .teacher-img { transform: scale(1.1); }
+        .teacher-info {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(2, 44, 34, 1) 0%, rgba(2, 44, 34, 0.8) 60%, transparent 100%);
+            padding: 40px 20px 20px; text-align: center;
+        }
+        .teacher-info h4 { 
+            font-family: 'Cinzel', serif; color: var(--gold); font-size: 1.3rem; margin-bottom: 5px; 
+            letter-spacing: 0.5px; transform: translateY(0); transition: 0.4s;
+        }
+        .teacher-role { 
+            color: var(--white); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px;
+            opacity: 0.8; font-weight: 500; transform: translateY(0); transition: 0.4s;
+        }
+        .teacher-card:hover .teacher-info h4 { transform: translateY(-5px); }
+        .teacher-card:hover .teacher-role { transform: translateY(-5px); opacity: 1; color: var(--gold-light); }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none; position: fixed; z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(2, 44, 34, 0.95); overflow: hidden;
+            justify-content: center; align-items: center; flex-direction: column;
+        }
+        .lightbox-content {
+            margin: auto; display: block; max-width: 90%; max-height: 80vh;
+            object-fit: contain; border: 2px solid var(--gold);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5); animation: zoomIn 0.3s ease;
+        }
+        @keyframes zoomIn { from {transform:scale(0.8); opacity:0;} to {transform:scale(1); opacity:1;} }
+
+        .close-lightbox {
+            position: absolute; top: 20px; right: 35px; color: #f1f1f1; font-size: 40px;
+            font-weight: bold; transition: 0.3s; cursor: pointer; z-index: 10000;
+        }
+        .close-lightbox:hover { color: var(--gold); }
+
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            color: var(--gold); font-size: 40px; padding: 16px; text-decoration: none;
+            transition: 0.3s; cursor: pointer; background: rgba(255,255,255,0.1);
+            border: 1px solid var(--gold); border-radius: 50%; width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .lightbox-nav:hover { background: var(--gold); color: var(--primary-dark); }
+        .prev { left: 20px; } .next { right: 20px; }
+
+        .lightbox-caption {
+            position: absolute; bottom: 20px; color: var(--white);
+            background: rgba(0,0,0,0.5); padding: 10px 20px; border-radius: 50px;
+            font-size: 0.9rem; letter-spacing: 1px; border: 1px solid var(--gold);
+        }
+
+        /* --- REGISTRATION (RESTORED & FIXED DATA) --- */
+        .registration { background: url('https://www.transparenttextures.com/patterns/cubes.png'), linear-gradient(135deg, #064e3b 0%, #022c22 100%); position: relative; }
+        .reg-container {
+            background: var(--white); border-radius: 20px; padding: 60px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 1000px; margin: 0 auto; color: var(--text-main);
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px;
+        }
+        .reg-info h2 { font-size: 2.2rem; margin-bottom: 20px; }
+        
+        /* Tata Cara Steps */
+        .reg-steps { margin-top: 30px; }
+        .reg-step { display: flex; gap: 15px; margin-bottom: 25px; }
+        .step-num { 
+            width: 40px; height: 40px; background: var(--gold); color: var(--primary-dark); 
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-weight: bold; flex-shrink: 0; 
+        }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-full { grid-column: span 2; }
+        .form-group { margin-bottom: 5px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: var(--primary-dark); }
+        .form-control { width: 100%; padding: 14px; border: 1px solid #e5e7eb; border-radius: 6px; font-family: 'Manrope', sans-serif; transition: 0.3s; }
+        .form-control:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1); }
+        textarea.form-control { resize: vertical; min-height: 80px; }
+
+        /* Mini Stats (Restored Full) */
+        .mini-stats-wrapper { grid-column: 1 / -1; margin-top: 40px; padding-top: 30px; border-top: 1px solid #eee; }
+        .mini-stats-title { text-align: center; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 20px; }
+        .mini-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; }
+        .mini-stat-item i { font-size: 1.5rem; margin-bottom: 5px; color: var(--gold); }
+        .mini-stat-number { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.5rem; color: var(--primary-dark); }
+        .mini-stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; }
+
+        /* --- HIDDEN TICKET DESIGN (FULL DATA RESTORED) --- */
+        #ticket-canvas { position: fixed; top: -9999px; left: -9999px; width: 600px; background: #fff; font-family: 'Manrope', sans-serif; color: #333; }
+        .ticket-inner { padding: 40px; border: 10px double var(--gold); position: relative; background: #fdfdfd; }
+        .ticket-header { text-align: center; border-bottom: 2px solid #eee; padding-bottom: 20px; margin-bottom: 20px; }
+        .ticket-logo { font-family: 'Cinzel', serif; font-size: 28px; font-weight: bold; color: var(--primary-dark); }
+        .ticket-row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 13px; }
+        .ticket-label { color: #888; font-weight: 600; width: 140px; flex-shrink: 0; }
+        .ticket-value { font-weight: 700; color: #000; text-align: right; flex: 1; }
+        .ticket-timestamp { background: #f0fdf4; color: var(--primary-dark); border: 1px dashed var(--gold); padding: 10px; border-radius: 6px; font-size: 0.8rem; text-align: center; margin: 15px 0; font-weight: 600; }
+        .ticket-value.address { text-align: left; padding-left: 10px; font-weight: 500; }
+        .ticket-footer { margin-top: 30px; text-align: center; font-size: 12px; color: #666; border-top: 1px dashed #ccc; padding-top: 15px; }
+        .ticket-reg-id { background: var(--primary-dark); color: #fff; padding: 10px; text-align: center; font-size: 18px; font-weight: bold; margin: 20px -40px; letter-spacing: 2px; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #011a15; color: #9ca3af; padding: 80px 0 30px; border-top: 4px solid var(--gold); }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .footer-logo { color: var(--white); font-family: 'Cinzel', serif; font-size: 1.8rem; margin-bottom: 20px; display: block; }
+        .footer h4 { color: var(--white); font-family: 'Manrope', sans-serif; font-size: 1.1rem; margin-bottom: 25px; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a:hover { color: var(--gold); padding-left: 5px; }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 3rem; }
+            .about-wrapper { grid-template-columns: 1fr; }
+            .about-img-box { order: -1; margin-bottom: 40px; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .reg-container { grid-template-columns: 1fr; padding: 30px; }
+            .mini-stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .static-left { gap: 10px; padding: 0 10px; }
+            .info-label span { display: none; }
+            .info-label i { display: block; font-size: 1.2rem; }
+            .nav-links { position: fixed; top: 40px; right: -100%; width: 80%; height: calc(100vh - 40px); background: var(--primary-dark); flex-direction: column; justify-content: center; align-items: center; transition: 0.5s ease; box-shadow: -10px 0 30px rgba(0,0,0,0.3); padding-top: 40px; }
+            .nav-links.active { right: 0; }
+            .mobile-toggle { display: block; z-index: 1003; }
+            .hero h1 { font-size: 2.2rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-full { grid-column: span 1; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .lightbox-nav { width: 50px; height: 50px; font-size: 30px; padding: 10px; }
+            .prev { left: 10px; } .next { right: 10px; }
+            .close-lightbox { right: 20px; top: 10px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TOP BAR -->
+    <div class="top-bar">
+        <div class="static-left">
+            <div class="info-label"><i class="fas fa-bullhorn"></i> <span>INFO AL-KANZA:</span></div> &nbsp;&nbsp;
+            <div class="clock-display" id="realtime-clock">00:00:00 AM</div>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span><i class="fas fa-star"></i> SELAMAT DATANG DI WEBSITE RESMI PPM AL-KANZA BANTEN.</span>    &nbsp;&nbsp;
+                <span><i class="fas fa-info-circle"></i> Pendaftaran Santri Baru (PSB) Tahun Ajaran 2026/2027 Telah Dibuka.</span>    &nbsp;&nbsp;
+                <span><i class="fas fa-calendar-check"></i> Gelombang 1 : 25 Mei 2026 - Gelombang 2: 20 Juli 2026.</span>    &nbsp;&nbsp;
+                <span><i class="fas fa-info-circle"></i> Minal Aidzin Wal Faidzin Mohon Maaf Lahir & Batin.</span>    &nbsp;&nbsp;
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo"><i class="fas fa-mosque"></i> AL-KANZA</a>
+                <div class="mobile-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" onclick="toggleMenu()">Beranda</a></li>
+                    <li><a href="#about" onclick="toggleMenu()">Tentang</a></li>
+                    <li><a href="#facilities" onclick="toggleMenu()">Fasilitas</a></li>
+                    <li><a href="#activities" onclick="toggleMenu()">Galeri</a></li>
+                    <li><a href="#teachers" onclick="toggleMenu()">Guru</a></li>
+                    <li><a href="#registration" class="btn btn-gold" style="padding: 10px 25px; margin-left: 10px;">Daftar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content reveal">
+            <h2 style="font-family:'Playfair Display'; color:var(--accent-gold); font-style:italic;">السلام عليكم ورحمة الله وبركاته</h2>
+            <h1 class="hero-title"><span>PPM AL-KANZA BANTEN</span></h1>
+            <p class="hero-desc">Membangun Peradaban dengan Al-Qur'an, Sunnah, dan Teknologi Masa Depan.</p>
+            <div style="margin-top: 2rem;">
+                <a href="#about" class="btn btn-primary">Selanjutnya <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-img-box reveal">
+                    <img src="asset/about1.png" alt="Santri" class="about-img-main">
+                    <div class="about-img-deco"></div>
+                </div>
+                <div class="about-text reveal">
+                    <div class="section-header"><span>Our Philosophy</span><h2>Tradisi & Inovasi</h2><div class="divider"></div></div>
+                    <p style="margin-bottom: 20px; color: var(--text-muted);">Di tengah arus modernisasi, kami berkomitmen menjaga tradisi keilmuan Islam khatulistiwa sambil beradaptasi dengan perkembangan zaman.</p>
+                    <p style="margin-bottom: 30px; color: var(--text-muted);">Dengan kurikulum terintegrasi, setiap santri dididik untuk memiliki keseimbangan antara kecerdasan intelektual, emosional, dan spiritual.</p>
+                    <div class="check-item"><i class="fas fa-check-circle check-icon"></i> Tahfidz Al-Qur'an Bersanad</div>
+                    <div class="check-item"><i class="fas fa-check-circle check-icon"></i> Cambridge & Kurikulum Nasional</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACILITIES -->
+    <section id="facilities" class="section-padding facilities">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-header"><span>World Class Facilities</span><h2>Sarana Terbaik untuk Santri</h2></div>
+            </div>
+            <div class="facility-grid reveal">
+                <div class="facility-card"><i class="fas fa-quran facility-icon led-glow"></i><h4>Islamic Center</h4></div>
+                <div class="facility-card"><i class="fas fa-book-reader facility-icon led-glow"></i><h4>Digital Library</h4></div>
+                <div class="facility-card"><i class="fas fa-flask facility-icon led-glow"></i><h4>Science Labs</h4></div>
+                <div class="facility-card"><i class="fas fa-laptop-code facility-icon led-glow"></i><h4>Computer Hub</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY (UPDATED: SINGLE FEATURE) -->
+    <section id="activities" class="section-padding">
+        <div class="container">
+            <div class="text-center reveal" style="margin-bottom: 50px;">
+                <div class="section-header"><span>Student Life</span><h2>Kehidupan Santri</h2></div>
+            </div>
+            
+            <!-- Grid Layout: Hanya menampilkan 1 foto per kategori sebagai representatif -->
+            <div class="gallery-grid reveal">
+                <!-- 1. Tahfidz (Foto Besar) -->
+                <div class="gallery-item" onclick="openLightbox(0, 'tahfidz')">
+                    <img src="asset/keg1.jpeg" alt="Tahfidz">
+                    <div class="gallery-overlay"><h4>Tahfidz Al-Qur'an</h4><p>Klik untuk Galeri</p></div>
+                </div>
+
+                <!-- 2. Akademik (Foto Lebar) -->
+                <div class="gallery-item" onclick="openLightbox(0, 'akademik')">
+                    <img src="asset/keg2.jpeg" alt="Akademik">
+                    <div class="gallery-overlay"><h4>Interactive Class</h4><p>Klik untuk Galeri</p></div>
+                </div>
+
+                <!-- 3. Sports (Foto Kotak) -->
+                <div class="gallery-item" onclick="openLightbox(0, 'sports')">
+                    <img src="asset/keg3.jpeg" alt="Sports">
+                    <div class="gallery-overlay"><h4>Sports Academy</h4><p>Klik untuk Galeri</p></div>
+                </div>
+
+                <!-- 4. Ekstrakurikuler (Foto Kotak) -->
+                <div class="gallery-item" onclick="openLightbox(0, 'ekskul')">
+                    <img src="asset/keg4.jpeg" alt="Ekskul">
+                    <div class="gallery-overlay"><h4>Ekstrakurikuler</h4><p>Klik untuk Galeri</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEACHERS (UPDATED: 5 PROFIL, DESIGN MEWAH) -->
+    <section id="teachers" class="section-padding teachers">
+        <div class="container">
+            <div class="text-center reveal">
+                <div class="section-header"><span>Our Mentors</span><h2>Pengajar Berdedikasi</h2></div>
+            </div>
+            <div class="teacher-grid reveal">
+                <!-- Guru 1 -->
+                <div class="teacher-card">
+                    <img src="asset/pengajar 1.png" alt="Guru 1" class="teacher-img">
+                    <div class="teacher-info">
+                        <h4>Kyai Ade Burjaeremi S.Pd.I M.Pd.</h4>
+                        <p class="teacher-role">PIMPINAN PONDOK</p>
+                    </div>
+                </div>
+                <!-- Guru 2 -->
+                <div class="teacher-card">
+                    <img src="asset/pengajar 2.png" alt="Guru 2" class="teacher-img">
+                    <div class="teacher-info">
+                        <h4>Ustd. Didin, S.Pd.</h4>
+                        <p class="teacher-role">KEPALA SISWA</p>
+                    </div>
+                </div>
+                <!-- Guru 3 -->
+                <div class="teacher-card">
+                    <img src="asset/pengajar 3.png" alt="Guru 3" class="teacher-img">
+                    <div class="teacher-info">
+                        <h4>Ust. Budi Pratama, M.Kom.</h4>
+                        <p class="teacher-role">Koor. Teknologi</p>
+                    </div>
+                </div>
+                <!-- Guru 4 -->
+                <div class="teacher-card">
+                    <img src="asset/pengajar 3.png" alt="Guru 4" class="teacher-img">
+                    <div class="teacher-info">
+                        <h4>Usth. Sarah Wijaya, M.Pd.</h4>
+                        <p class="teacher-role">Guru Bahasa</p>
+                    </div>
+                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTRATION (RESTORED STEPS & TICKET FULL DATA) -->
+    <section id="registration" class="section-padding registration">
+        <div class="container">
+            <div class="reg-container reveal">
+                <!-- Info Section (Tata Cara Pendaftaran Restored) -->
+                <div class="reg-info">
+                    <h2>PPDB Tahun Ajaran 2026/2027</h2>
+                    <p style="color: var(--text-muted);">Mari bergabung menjadi bagian dari perubahan. Kuota terbatas untuk menjaga kualitas pendidikan.</p>
+                    
+                    <!-- Restored Steps -->
+                    <div class="reg-steps">
+                        <div class="reg-step">
+                            <div class="step-num">1</div>
+                            <div><h5 style="font-weight: 700; color: var(--primary-dark);">Isi Data Diri</h5><p style="font-size: 0.9rem; color: var(--text-muted);">Lengkapi formulir data santri.</p></div>
+                        </div>
+                        <div class="reg-step">
+                            <div class="step-num">2</div>
+                            <div><h5 style="font-weight: 700; color: var(--primary-dark);">Dapatkan Bukti JPG</h5><p style="font-size: 0.9rem; color: var(--text-muted);">File otomatis terunduh ke HP.</p></div>
+                        </div>
+                        <div class="reg-step">
+                            <div class="step-num">3</div>
+                            <div><h5 style="font-weight: 700; color: var(--primary-dark);">Verifikasi & WA</h5><p style="font-size: 0.9rem; color: var(--text-muted);">Konfirmasi ke Admin WhatsApp.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reg-form-wrapper">
+                    <h3 style="margin-bottom: 25px; font-family: 'Manrope', sans-serif; color: var(--primary-dark); border-bottom: 1px solid #eee; padding-bottom: 15px;">Formulir Pendaftaran</h3>
+                    <form id="ppdbForm" onsubmit="prosesPendaftaran(event)">
+                        <div class="form-grid">
+                            <div class="form-group"><label>Nama Lengkap</label><input type="text" id="nama" class="form-control" required></div>
+                            <div class="form-group"><label>NISN</label><input type="number" id="nisn" class="form-control" required></div>
+                            <div class="form-group"><label>Tempat Lahir</label><input type="text" id="tempat_lahir" class="form-control" required></div>
+                            <div class="form-group"><label>Tanggal Lahir</label><input type="date" id="tgl_lahir" class="form-control" required></div>
+                            <div class="form-group"><label>Program</label><select id="program" class="form-control" required><option value="">-- Pilih --</option><option value="SMP">SMP IT</option><option value="SMA">SMA IT</option></select></div>
+                            <div class="form-group"><label>Tgl Datang</label><input type="date" id="tanggal" class="form-control" required></div>
+                            <div class="form-group"><label>Wali</label><input type="text" id="wali" class="form-control" required></div>
+                            <div class="form-group"><label>WhatsApp</label><input type="tel" id="hp" class="form-control" required></div>
+                            <div class="form-group"><label>Asal Sekolah</label><input type="text" id="asal" class="form-control" required></div>
+                            <div class="form-group"><label>Alamat</label><input type="text" id="alamat" class="form-control" required></div>
+                        </div>
+                        
+                        <!-- Button with Restored Icon -->
+                        <button type="submit" id="btnSubmit" class="btn btn-gold" style="width: 100%; margin-top: 20px;">
+                            Daftar Sekarang <i class="fas fa-download" style="margin-left: 10px;"></i>
+                        </button>
+                        
+                        <!-- Restored Notification Text -->
+                        <p style="text-align: center; font-size: 0.8rem; margin-top: 10px; color: #888;">
+                            *Sistem akan otomatis mengunduh Bukti Pendaftaran dan menghubungi Admin Via WhatsApp.
+                        </p>
+                    </form>
+                </div>
+
+                <!-- Restored Full Stats (Guru & Penghargaan Added Back) -->
+                <div class="mini-stats-wrapper">
+                    <div class="mini-stats-title">Data Pondok Pesantren Al-Kanza</div>
+                    <div class="mini-stats-grid">
+                        <div class="mini-stat-item"><i class="fas fa-user-graduate led-glow"></i><div class="mini-stat-number" data-target="1250">0</div><div class="mini-stat-label">Total Alumni</div></div>
+                        <div class="mini-stat-item"><i class="fas fa-users led-glow"></i><div class="mini-stat-number" data-target="850">0</div><div class="mini-stat-label">Siswa Aktif</div></div>
+                        <!-- Added Back -->
+                        <div class="mini-stat-item"><i class="fas fa-chalkboard-teacher led-glow"></i><div class="mini-stat-number" data-target="65">0</div><div class="mini-stat-label">Guru & Staff</div></div>
+                        <div class="mini-stat-item"><i class="fas fa-trophy led-glow"></i><div class="mini-stat-number" data-target="120">0</div><div class="mini-stat-label">Penghargaan</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#" class="footer-logo">PPM AL-KANZA</a>
+                    <p style="margin-bottom: 20px; line-height: 1.8;">Pesantren modern yang berdedikasi mencetak generasi pemimpin masa depan.</p>
+                    <div style="display: flex; gap: 15px;"><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+                </div>
+                <div>
+                    <h4>Tentang</h4>
+                    <ul class="footer-links"><li><a href="#about">Profil Pondok</a></li><li><a href="#teachers">Guru & Staf</a></li><li><a href="#">Karir</a></li></ul>
+                </div>
+                <div>
+                    <h4>Program</h4>
+                    <ul class="footer-links"><li><a href="#">Tahfidz Al-Qur'an</a></li><li><a href="#">SMP IT Al-Kanza</a></li><li><a href="#">SMA IT Al-Kanza</a></li></ul>
+                </div>
+                <div>
+                    <h4>Hubungi</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt" style="color: var(--gold); margin-right: 10px;"></i> Jl. Malabar, Kec. Cibadak, Kabupaten Lebak, Banten 42357</li>
+                        <li><i class="fas fa-phone" style="color: var(--gold); margin-right: 10px;"></i> 0878-7218-1898</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright"><p>&copy; 2026 Pondok Pesantren Modern Al-Kanza Webdesign by.RAF .</p></div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-lightbox" onclick="closeLightbox()">&times;</span>
+        <a class="lightbox-nav prev" onclick="changeSlide(-1)">&#10094;</a>
+        <img class="lightbox-content" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <a class="lightbox-nav next" onclick="changeSlide(1)">&#10095;</a>
+    </div>
+
+    <!-- HIDDEN TICKET TEMPLATE (FULL DATA RESTORED) -->
+    <div id="ticket-canvas">
+        <div class="ticket-inner">
+            <div class="ticket-header">
+                <div class="ticket-logo"><i class="fas fa-mosque"></i> PPM AL-KANZA</div>
+                <div style="font-size: 12px; color: #666; letter-spacing: 1px; margin-top: 5px;">BUKTI PENDAFTARAN SANTRI BARU</div>
+            </div>
+            <div class="ticket-reg-id" id="disp-noreg">REG-XXXX-XXXX</div>
+            <div class="ticket-body">
+                <div class="ticket-row"><div class="ticket-label">Nama Santri</div><div class="ticket-value" id="disp-nama">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">NISN</div><div class="ticket-value" id="disp-nisn">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">Tempat, Tgl Lahir</div><div class="ticket-value" id="disp-ttl">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">Program</div><div class="ticket-value" id="disp-program">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">Tgl Verifikasi</div><div class="ticket-value" id="disp-tanggal">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">Nama Wali</div><div class="ticket-value" id="disp-wali">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">No. WhatsApp</div><div class="ticket-value" id="disp-hp">-</div></div>
+                <div class="ticket-row"><div class="ticket-label">Asal Sekolah</div><div class="ticket-value" id="disp-asal">-</div></div>
+                <!-- Alamat Full Width -->
+                <div class="ticket-row" style="flex-direction: column; gap: 5px;">
+                    <div class="ticket-label" style="width: 100%;">Alamat Lengkap</div>
+                    <div class="ticket-value address" id="disp-alamat">-</div>
+                </div>
+            </div>
+
+            <!-- Timestamp Section -->
+            <div class="ticket-timestamp" id="disp-waktu">
+                <!-- Diisi JS -->
+            </div>
+
+            <div class="ticket-footer">
+                <p>Status: <strong style="color: var(--primary);">TERDAFTAR</strong> (Menunggu Verifikasi Admin)</p>
+                <p style="margin-top: 5px;">Harap simpan bukti ini dan tunjukkan saat datang ke pondok.</p>
+                <p style="margin-top: 15px; font-family: 'Cinzel', serif;">Pondok Pesantren Modern Al-Kanza</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Data Galeri
+        const galleryData = {
+            tahfidz: ['https://picsum.photos/seed/ngaji1/800/600', 'https://picsum.photos/seed/ngaji2/800/600', 'https://picsum.photos/seed/ngaji3/800/600'],
+            akademik: ['https://picsum.photos/seed/class1/800/600', 'https://picsum.photos/seed/lab1/800/600'],
+            sports: ['https://picsum.photos/seed/sport1/800/600', 'https://picsum.photos/seed/sport2/800/600', 'https://picsum.photos/seed/sport3/800/600'],
+            ekskul: ['https://picsum.photos/seed/nature1/800/600', 'https://picsum.photos/seed/nature2/800/600', 'https://picsum.photos/seed/tech1/800/600']
+        };
+
+        let currentCategory = '';
+        let currentIndex = 0;
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+        const lightboxCaption = document.getElementById("lightbox-caption");
+
+        function openLightbox(index, category) {
+            currentCategory = category;
+            currentIndex = index;
+            updateLightboxImage();
+            lightbox.style.display = "flex";
+            document.body.classList.add('lightbox-active');
+        }
+
+        function updateLightboxImage() {
+            const images = galleryData[currentCategory];
+            lightboxImg.src = images[currentIndex];
+            const total = images.length;
+            const categoryTitle = currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1);
+            lightboxCaption.innerText = `${categoryTitle} - ${currentIndex + 1} / ${total}`;
+        }
+
+        function changeSlide(step) {
+            const images = galleryData[currentCategory];
+            currentIndex += step;
+            if (currentIndex >= images.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = images.length - 1;
+            lightboxImg.style.opacity = 0;
+            setTimeout(() => {
+                updateLightboxImage();
+                lightboxImg.onload = () => { lightboxImg.style.opacity = 1; };
+            }, 200);
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = "none";
+            document.body.classList.remove('lightbox-active');
+        }
+
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+            }
+        });
+
+        // 2. Sisa Script
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+        window.addEventListener('scroll', () => { const h = document.getElementById('header'); h.classList.toggle('scrolled', window.scrollY > 50); });
+        const observer = new IntersectionObserver((e) => e.forEach(i => i.isIntersecting && i.target.classList.add('active')), { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function updateClock() {
+            const n = new Date(); let h = n.getHours(); const m = String(n.getMinutes()).padStart(2,'0'); const s = String(n.getSeconds()).padStart(2,'0'); const ampm = h>=12?'PM':'AM'; h = h%12||12; h = String(h).padStart(2,'0');
+            document.getElementById('realtime-clock').innerText = `${h}:${m}:${s} ${ampm}`;
+        }
+        setInterval(updateClock, 1000); updateClock();
+
+        let hasAnimatedStats = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimatedStats) {
+                    hasAnimatedStats = true;
+                    document.querySelectorAll('.mini-stat-number').forEach(c => {
+                        const t = +c.getAttribute('data-target'); const inc = t/125; let cur = 0;
+                        const up = () => { cur+=inc; c.innerText = Math.ceil(cur); cur<t && requestAnimationFrame(up); };
+                        up();
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelector('.mini-stats-wrapper') && statsObserver.observe(document.querySelector('.mini-stats-wrapper'));
+
+        // 3. PROSES PENDAFTARAN (FULL DATA RESTORED)
+        function prosesPendaftaran(e) {
+            e.preventDefault();
+            
+            // Ambil SEMUA Data
+            const nama = document.getElementById('nama').value;
+            const nisn = document.getElementById('nisn').value;
+            const tempat_lahir = document.getElementById('tempat_lahir').value;
+            const tgl_lahir = document.getElementById('tgl_lahir').value;
+            const program = document.getElementById('program').value;
+            const tanggal = document.getElementById('tanggal').value;
+            const wali = document.getElementById('wali').value;
+            const hp = document.getElementById('hp').value;
+            const asal = document.getElementById('asal').value;
+            const alamat = document.getElementById('alamat').value;
+            
+            const btn = document.getElementById('btnSubmit');
+            
+            // Generate No Reg & Timestamp
+            const noReg = `REG-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
+            const timestampStr = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+            
+            // --- ISI SEMUA DATA KE TIKET ---
+            document.getElementById('disp-noreg').innerText = noReg;
+            document.getElementById('disp-nama').innerText = nama;
+            document.getElementById('disp-nisn').innerText = nisn;
+            document.getElementById('disp-ttl').innerText = `${tempat_lahir}, ${tgl_lahir}`;
+            document.getElementById('disp-program').innerText = program;
+            document.getElementById('disp-tanggal').innerText = tanggal;
+            document.getElementById('disp-wali').innerText = wali;
+            document.getElementById('disp-hp').innerText = hp;
+            document.getElementById('disp-asal').innerText = asal;
+            document.getElementById('disp-alamat').innerText = alamat;
+            document.getElementById('disp-waktu').innerText = `Waktu Pendaftaran: ${timestampStr}`;
+
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+            btn.disabled = true;
+
+            html2canvas(document.getElementById('ticket-canvas'), { scale: 2 }).then(canvas => {
+                const image = canvas.toDataURL("image/jpeg", 1.0);
+                const link = document.createElement('a');
+                link.download = `Bukti-${noReg}.jpg`;
+                link.href = image;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                const nomorAdmin = "6285775609498"; 
+                const pesan = `*PPDB AL-KANZA*%0A%0A🆔 No. Registrasi: ${noReg}%0A👤 Nama Santri: ${nama}%0A🆔 NISN: ${nisn}%0A🎂 TTL: ${tempat_lahir}, ${tgl_lahir}%0A🎓 Program: ${program}%0A📅 Tgl Verifikasi: ${tanggal}%0A📍 Alamat: ${alamat}%0A🏫 Asal Sekolah: ${asal}%0A👨‍👩‍👧 Wali: ${wali}%0A📱 No HP: ${hp}%0A%0A_Waktu Daftar: ${timestampStr}_`;
+
+                setTimeout(() => {
+                    window.open(`https://wa.me/${nomorAdmin}?text=${pesan}`, '_blank');
+                    btn.innerHTML = 'Berhasil!';
+                    btn.style.background = '#059669';
+                }, 1500);
+            });
+        }
+    </script>
+</body>
+</html>
